@@ -2,7 +2,7 @@
 
 Your monthly budget, turned into one number: how much you can safely spend **today**.
 
-**Live:** https://safe-to-spend-log.pages.dev · also on GitHub Pages: https://altairmakes.github.io/safe-to-spend/
+**Live:** https://altairmakes.github.io/safe-to-spend/
 
 ![Safe to Spend](assets/screenshot.png)
 
