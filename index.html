@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safe to Spend — what you can spend today</title>
+<meta name="description" content="A free spending journal that turns your monthly budget into one daily number: how much you can safely spend today. See the effect of a purchase before you log it. No sign-up, no bank login.">
+<meta name="google-site-verification" content="C5LZsVQWWza1w16e-MsJ28sj8_MYkYz0toXIkgbIr5E" />
+<link rel="canonical" href="https://safe-to-spend-log.pages.dev/">
+<meta name="theme-color" content="#0d2a1e">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Safe to Spend — what can I spend today?">
+<meta property="og:description" content="Your monthly budget, turned into one daily number. Free spending journal, no bank login.">
+<meta property="og:url" content="https://safe-to-spend-log.pages.dev/">
+<meta property="og:image" content="https://safe-to-spend-log.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="kit/motion.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Safe to Spend",
+  "url": "https://safe-to-spend-log.pages.dev/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Spending journal and daily budget calculator: income minus bills and savings, minus what you already spent, divided by the days left, gives what you can safely spend today."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How is the daily number calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Monthly take-home pay minus fixed bills and savings, minus what you already spent before today, divided by the days left in your budget month including today. Then today's spending is subtracted." } },
+    { "@type": "Question", "name": "What happens if I overspend one day?", "acceptedAnswer": { "@type": "Answer", "text": "The extra is spread over the days that are left, so tomorrow's number gets a little smaller. Spend less and it grows." } },
+    { "@type": "Question", "name": "Do I need to connect my bank?", "acceptedAnswer": { "@type": "Answer", "text": "No. You type your spending yourself and nothing leaves your device." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#amt">Skip to logging a purchase</a>
+<canvas class="bg-canvas" id="bgCanvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="logo" href="./" aria-label="Safe to Spend home">
+    <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><rect width="28" height="28" rx="8" fill="currentColor"/><path d="M8.5 15.5l3.6 3.6 7.4-8.6" fill="none" stroke="var(--paper)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Safe to Spend</span>
+  </a>
+  <nav class="topbar-nav" aria-label="Page">
+    <a href="#story">How it works</a>
+    <a href="#app">Budget</a>
+    <a href="#month">Month</a>
+    <a href="#cats-sec">Categories</a>
+    <a href="#faq">FAQ</a>
+    <button type="button" class="link-btn" data-open-setup>Edit month</button>
+  </nav>
+</header>
+
+<main>
+  <!-- hero -->
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="hero-inner">
+      <h1 class="hero-title" id="h1">Know what you can spend&nbsp;today.</h1>
+      <p class="hero-sub">Tell it your pay, bills and savings once. Every day you get one number that's safe to spend, and it changes as you log what you buy.</p>
+      <div class="hero-cta">
+        <a class="btn-pink magnet" href="#app"><span class="k-shine">Open my budget</span></a>
+        <a class="btn-line magnet" href="#story">See how it works</a>
+      </div>
+    </div>
+    <div class="pig-anchor hero-pig" data-pig="hero" data-turn="-0.2"></div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track">
+      <span>No sign-up</span><span>No bank login</span><span>Stays on your device</span><span>Free</span><span>Works on your phone</span><span>Export to CSV</span>
+      <span>No sign-up</span><span>No bank login</span><span>Stays on your device</span><span>Free</span><span>Works on your phone</span><span>Export to CSV</span>
+    </div></div>
+  </section>
+
+  <!-- story: how $3,200 becomes $47.16 a day (pinned, scrubbed) -->
+  <section class="story" id="story" aria-labelledby="storyH">
+    <div class="story-pin">
+      <div class="story-text">
+        <h2 class="story-h" id="storyH">How $3,200 becomes one number</h2>
+        <ol class="steps">
+          <li class="step"><b>$3,200</b><span>Your paycheck. Everything you take home this month.</span></li>
+          <li class="step"><b>− $1,538 in bills</b><span>Rent, phone, car insurance, streaming. They come off first, because they were never yours to spend.</span></li>
+          <li class="step"><b>− $200 to savings</b><span>Straight into the pig, before you can touch it.</span></li>
+          <li class="step"><b>$1,462 ÷ 31 days</b><span>What's left is split evenly across every day of the month.</span></li>
+          <li class="step"><b>$47.16 today</b><span>That's your number. Spend less and tomorrow gets more. Spend more and it shrinks a little.</span></li>
+        </ol>
+      </div>
+      <div class="story-stage" id="stage" aria-hidden="true">
+        <div class="st-count"><span id="stNum">$3,200</span><span class="st-units"><span class="st-u">this month</span><span class="st-u">a day</span><span class="st-u">today</span></span></div>
+        <div class="paybar" id="paybar">
+          <div class="seg seg-left" style="flex:1462"><i>Yours to spend</i></div>
+          <div class="seg seg-save" style="flex:200"><i>Savings</i></div>
+          <div class="seg seg-bill" style="flex:1350"><i>Rent</i></div>
+          <div class="seg seg-bill" style="flex:120"></div>
+          <div class="seg seg-bill" style="flex:45"></div>
+          <div class="seg seg-bill" style="flex:23"></div>
+        </div>
+        <div class="days" id="days"></div>
+        <div class="pig-anchor story-pig" data-pig="story" data-turn="0.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app" id="app">
+  <!-- the one decision: what can I spend today, and what does this purchase do to it -->
+  <section class="ts-spotlight spot" aria-labelledby="appH">
+    <h2 class="title" id="appH">Safe to spend today</h2>
+    <div class="scope" id="scope"></div>
+
+    <form class="work" id="addForm" autocomplete="off" novalidate>
+      <label class="amt" for="amt">
+        <span class="amt-lbl">What did you just spend?</span>
+        <span class="amt-box"><span class="cur" aria-hidden="true">$</span><input id="amt" type="text" inputmode="decimal" placeholder="0.00" maxlength="10" aria-describedby="preview"></span>
+      </label>
+      <div class="cats" id="cats" role="radiogroup" aria-label="Category"></div>
+      <div class="more">
+        <label><span class="sr">Note</span><input id="note" type="text" maxlength="40" placeholder="Note, e.g. lunch with Sam"></label>
+        <label><span class="sr">Date</span><input id="date" type="date"></label>
+      </div>
+      <p class="preview" id="preview" aria-live="polite"></p>
+      <p class="err" id="addErr" role="alert"></p>
+    </form>
+
+    <div class="detail" id="detail" aria-live="polite"></div>
+
+    <div class="actions">
+      <button class="ts-button main-btn" type="submit" form="addForm" id="logBtn">Log this purchase</button>
+      <button class="quiet" type="button" data-sample>Try a sample month</button>
+    </div>
+  </section>
+
+  <!-- piggy bank: money kept under the plan -->
+  <section class="band pig-band" id="pig" aria-labelledby="pigH">
+    <div class="pig-text">
+      <h2 id="pigH">Your piggy bank</h2>
+      <p class="pig-big" id="pigBig"></p>
+      <p class="pig-msg" id="pigMsg"></p>
+      <p class="hint pig-hint">Every purchase you log takes a coin out. Days under the plan put coins back.</p>
+    </div>
+    <div class="pig-stage pig-anchor" data-pig="app" data-turn="-0.35"></div>
+  </section>
+
+  <!-- month: calendar + the selected day -->
+  <section class="band" id="month" aria-labelledby="monthH">
+    <div class="band-head">
+      <h2 id="monthH">Your month</h2>
+      <p id="monthSub"></p>
+    </div>
+    <div class="month-grid">
+      <div class="cal-wrap">
+        <div class="cal" id="cal" role="grid" aria-label="Budget month calendar"></div>
+        <p class="cal-key"><span><i class="k-under"></i>under the daily plan</span><span><i class="k-over"></i>over it</span><span><i class="k-zero"></i>no spending</span></p>
+      </div>
+      <div class="day" id="day" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- categories -->
+  <section class="band" id="cats-sec" aria-labelledby="catH">
+    <div class="band-head">
+      <h2 id="catH">Where it goes</h2>
+      <p>Totals for this budget month. Set a limit to get a warning before you pass it.</p>
+    </div>
+    <div class="catgrid" id="catList"></div>
+  </section>
+
+  <!-- how it works / faq -->
+  <section class="band faq" id="faq" aria-labelledby="faqH">
+    <div class="band-head">
+      <h2 id="faqH">How it works</h2>
+      <p>Enter your monthly take-home pay, fixed bills and savings once. Everything left is yours to spend, split evenly over the days in your month. Log purchases as you go and the number for today adjusts.</p>
+    </div>
+    <div class="faq-list">
+      <details><summary>How exactly is today's number calculated?</summary><p>(Take-home pay − bills − savings − what you spent before today) ÷ days left including today, minus what you spent today. It's rounded down to the cent so it never shows more than you have. The breakdown under the number shows your own figures.</p></details>
+      <details><summary>What if I overspend?</summary><p>Nothing breaks. The extra is spread across the days that are left, so each one gets a little less. Spend less and tomorrow's number grows.</p></details>
+      <details><summary>Bill or purchase — what's the difference?</summary><p>Bills are the same every month (rent, insurance, phone, subscriptions) and come off before the daily number. Purchases are everything you choose day to day.</p></details>
+      <details><summary>Do I need an account or my bank login?</summary><p>No. Everything stays in this browser. Logging by hand is also what makes you notice where money goes.</p></details>
+      <details><summary>Can I keep my data if I switch phones?</summary><p>Use "Save backup" in Edit month to download a file, then "Restore backup" on the new device.</p></details>
+    </div>
+  </section>
+  </div>
+</main>
+<canvas id="pigCanvas" class="pig-canvas" aria-hidden="true"></canvas>
+
+<footer class="foot">
+  <p>Safe to Spend is a free budgeting tool, not financial advice. Your data stays on this device. Made by altairmakes.</p>
+</footer>
+
+<!-- setup: its own view with a way back -->
+<dialog class="setup" id="setup" aria-labelledby="setupH">
+  <form id="setForm" method="dialog" autocomplete="off" novalidate>
+    <div class="setup-head">
+      <h2 id="setupH">Your month</h2>
+      <button type="button" class="x" data-close aria-label="Close">×</button>
+    </div>
+    <label class="field"><span>Monthly take-home pay</span><span class="money"><i>$</i><input id="sIncome" type="text" inputmode="decimal" placeholder="3,200"></span></label>
+    <label class="field"><span>Savings goal per month</span><span class="money"><i>$</i><input id="sSavings" type="text" inputmode="decimal" placeholder="200"></span></label>
+    <label class="field"><span>Budget month starts on</span><select id="sStart"></select></label>
+    <p class="hint">Paid on the 15th? Start your month on the 15th.</p>
+    <fieldset class="bills">
+      <legend>Fixed bills <span class="hint">rent, phone, subscriptions</span></legend>
+      <div id="bills"></div>
+      <button type="button" class="quiet" id="addBill">+ Add a bill</button>
+    </fieldset>
+    <p class="set-total" id="setTotal"></p>
+    <p class="err" id="setErr" role="alert"></p>
+    <div class="setup-actions">
+      <button type="submit" class="ts-button main-btn" id="saveSet">Save my month</button>
+      <button type="button" class="quiet" data-close>Cancel</button>
+    </div>
+    <div class="backup">
+      <h3>Backup</h3>
+      <p class="hint">Your data lives only in this browser.</p>
+      <div class="backup-row">
+        <button type="button" class="quiet" id="exportJson">Save backup</button>
+        <label class="quiet file">Restore backup<input type="file" id="importJson" accept="application/json,.json"></label>
+        <button type="button" class="quiet" id="exportCsv">Download CSV</button>
+        <button type="button" class="quiet danger" id="wipe">Hold to erase everything</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="kit/motion.js" defer></script>
+<script src="kit/bg.js" defer></script>
+<script src="core.js" defer></script>
+<script src="story.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

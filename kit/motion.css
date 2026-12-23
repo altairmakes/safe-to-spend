@@ -1,0 +1,36 @@
+/* asn kit: styles for motion.js */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* rolling digits */
+.kr-d { display: inline-block; height: 1em; line-height: 1; overflow: hidden; vertical-align: top; }
+.kr-s { display: flex; flex-direction: column; transition: transform .75s cubic-bezier(.2, .9, .25, 1.15); will-change: transform; }
+.kr-s > span { display: block; height: 1em; line-height: 1; text-align: center; }
+.kr-c { display: inline-block; line-height: 1; }
+
+/* success swap */
+.k-swap { display: inline-flex; align-items: center; justify-content: center; gap: .45em; animation: k-in .32s cubic-bezier(.2, .9, .3, 1.2); }
+.k-check { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; animation: k-draw .4s .08s ease-out forwards; }
+@keyframes k-in { from { opacity: 0; transform: translateY(40%); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes k-draw { to { stroke-dashoffset: 0; } }
+
+/* burst + dissolve */
+.k-bit { position: fixed; z-index: 90; width: 9px; height: 5px; margin: -3px 0 0 -4px; pointer-events: none; border-radius: 2px; }
+.k-bit.round { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .12); }
+.k-ghost { position: fixed; z-index: 90; display: flex; align-items: center; pointer-events: none; white-space: pre; }
+.k-ghost > span { display: inline-block; }
+
+/* hold to confirm */
+.k-holdbtn { position: relative; overflow: hidden; isolation: isolate; user-select: none; -webkit-user-select: none; touch-action: none; }
+.k-hold { position: absolute; inset: 0; z-index: -1; background: currentColor; opacity: .16; transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kr-s { transition: none; }
+  .k-swap, .k-check { animation: none; stroke-dashoffset: 0; }
+}
+
+/* shine text (idea from React Bits "ShinyText"): a light sweep across the label */
+.k-shine { background: linear-gradient(110deg, currentColor 40%, rgba(255,255,255,.95) 50%, currentColor 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: k-shine 3.2s linear infinite; }
+@keyframes k-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .k-shine { animation: none; -webkit-text-fill-color: currentColor; background: none; } }
